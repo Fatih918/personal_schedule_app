@@ -7,7 +7,7 @@ import { canLinkGoogleSubject, isVerifiedGoogleIdentity } from "@/modules/auth/a
 export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true,
   session: { strategy: "jwt", maxAge: 60 * 60 * 24 * 7 },
-  pages: { signIn: "/" },
+  pages: { signIn: "/login" },
   providers: [Google({ checks: ["pkce", "state", "nonce"] })],
   callbacks: {
     async signIn({ account, profile, user }) {
