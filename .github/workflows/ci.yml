@@ -29,6 +29,7 @@ jobs:
           --health-retries 5
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/personal_schedule_test?schema=public
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/personal_schedule_test?schema=public
       DATABASE_URL_TEST: postgresql://postgres:postgres@localhost:5432/personal_schedule_test?schema=public
       AUTH_SECRET: ci-only-secret-not-used-in-production-000000000000
       AUTH_GOOGLE_ID: ci-placeholder-google-client-id
