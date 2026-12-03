@@ -23,9 +23,34 @@ const features = [
   },
 ];
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://personalscheduleapp.vercel.app/#website",
+      name: "Personal Schedule",
+      url: "https://personalscheduleapp.vercel.app/",
+      inLanguage: "id-ID",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://personalscheduleapp.vercel.app/#application",
+      name: "Personal Schedule",
+      applicationCategory: "ProductivityApplication",
+      operatingSystem: "Web",
+      url: "https://personalscheduleapp.vercel.app/",
+      description:
+        "Aplikasi untuk mengelola jadwal harian, menyusun Daily Plan, mencatat aktivitas, dan mengevaluasi konsistensi.",
+      inLanguage: "id-ID",
+    },
+  ],
+};
+
 export default function HomePage() {
   return (
     <main className="marketing-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <header className="marketing-nav">
         <Link className="marketing-brand" href="/" aria-label="Personal Schedule beranda">
           <span className="brand-mark">PS</span>
@@ -85,7 +110,34 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      <section className="marketing-features" aria-labelledby="workflow-title">
+        <div className="marketing-section-heading">
+          <p className="eyebrow">CARA KERJA</p>
+          <h2 id="workflow-title">Kelola aktivitas dalam alur yang jelas.</h2>
+          <p>Personal Schedule menghubungkan perencanaan dan pelaksanaan agar evaluasi tidak hanya bergantung pada ingatan.</p>
+        </div>
+        <div className="marketing-feature-grid">
+          <article className="marketing-feature-card">
+            <span>01</span>
+            <h3>Tentukan jadwal</h3>
+            <p>Atur aktivitas rutin sebagai dasar perencanaan harian. Jadwal yang terstruktur membantu mengurangi kebutuhan menyusun ulang aktivitas dari awal.</p>
+          </article>
+          <article className="marketing-feature-card">
+            <span>02</span>
+            <h3>Jalankan Daily Plan</h3>
+            <p>Gunakan rencana harian untuk melihat aktivitas yang perlu dikerjakan. Perbarui status aktivitas sesuai pelaksanaan.</p>
+          </article>
+          <article className="marketing-feature-card">
+            <span>03</span>
+            <h3>Tinjau riwayat</h3>
+            <p>Lihat kembali aktivitas yang selesai atau dilewati, lalu gunakan ringkasan analytics untuk mengevaluasi pola konsistensi.</p>
+          </article>
+        </div>
+      </section>
+
       <section className="marketing-bottom-cta">
+
         <div><p className="eyebrow">MULAI DARI HARI INI</p><h2>Jadikan rutinitas lebih terarah.</h2></div>
         <Link className="primary-button marketing-cta" href="/login">Masuk ke Personal Schedule</Link>
       </section>
