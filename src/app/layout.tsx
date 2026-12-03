@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s | Personal Schedule",
   },
   description:
-    "Atur jadwal harian, kelola rutinitas, catat aktivitas, dan evaluasi konsistensi dengan Personal Schedule.",
+    "Aplikasi jadwal harian untuk mengelola rutinitas, menyusun Daily Plan, mencatat aktivitas, dan mengevaluasi konsistensi dalam satu workspace personal.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
