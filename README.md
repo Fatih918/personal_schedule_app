@@ -25,6 +25,10 @@ Initial implementation scaffold based on the approved design documents in `docs/
 
 For development migration authoring, use `npm run db:migrate` after configuring the database.
 
+## SEO dan Google Search Console
+
+Lihat [`docs/SEO-SEARCH-CONSOLE.md`](docs/SEO-SEARCH-CONSOLE.md) untuk verifikasi Google Search Console, submit sitemap, kebijakan indexing, dan monitoring performa pencarian. Verifikasi HTML tag bersifat opsional melalui environment variable `GOOGLE_SITE_VERIFICATION`.
+
 ## Validation
 
 - `npm run typecheck`
