@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   description:
     "Aplikasi jadwal harian untuk mengelola rutinitas, menyusun Daily Plan, mencatat aktivitas, dan mengevaluasi konsistensi dalam satu workspace personal.",
   alternates: { canonical: "/" },
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
   openGraph: {
     type: "website",
     locale: "id_ID",
