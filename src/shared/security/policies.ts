@@ -1,6 +1,5 @@
 export const SECURITY_HEADERS: Record<string, string> = {
   "X-Content-Type-Options": "nosniff",
-  "X-Frame-Options": "DENY",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
   "Cross-Origin-Opener-Policy": "same-origin",
@@ -25,7 +24,7 @@ export function createContentSecurityPolicy(nonce: string, production: boolean):
     "default-src 'self'",
     "base-uri 'self'",
     "object-src 'none'",
-    "frame-ancestors 'none'",
+    "frame-ancestors *",
     "form-action 'self' https://accounts.google.com",
     "img-src 'self' data: blob: https://*.googleusercontent.com",
     "font-src 'self' data:",
