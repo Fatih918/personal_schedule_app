@@ -50,6 +50,7 @@ const structuredData = {
 export default function HomePage() {
   return (
     <main className="marketing-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <header className="marketing-nav">
         <Link className="marketing-brand" href="/" aria-label="Personal Schedule beranda">
           <span className="brand-mark">PS</span>
