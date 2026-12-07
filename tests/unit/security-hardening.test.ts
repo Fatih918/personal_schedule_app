@@ -18,19 +18,19 @@ describe("Google OAuth identity policy", () => {
 });
 
 describe("security headers and request policy", () => {
-  it("sets baseline headers and does not block iframe embedding", () => {
+  it("sets anti-framing and baseline security headers", () => {
     expect(SECURITY_HEADERS["X-Content-Type-Options"]).toBe("nosniff");
-    expect(SECURITY_HEADERS["X-Frame-Options"]).toBeUndefined();
+    expect(SECURITY_HEADERS["X-Frame-Options"]).toBe("DENY");
     expect(SECURITY_HEADERS["Referrer-Policy"]).toBe("strict-origin-when-cross-origin");
     expect(SECURITY_HEADERS["Permissions-Policy"]).toContain("geolocation=()");
   });
 
-  it("uses a nonce-based production CSP without unsafe-inline scripts", () => {
+  it("uses a nonce-based production CSP without unsafe-inline scripts or frame embedding", () => {
     const policy = createContentSecurityPolicy("test-nonce", true);
     expect(policy).toContain("script-src 'self' 'nonce-test-nonce' 'strict-dynamic'");
     expect(policy).not.toContain("script-src 'self' 'unsafe-inline'");
     expect(policy).toContain("object-src 'none'");
-    expect(policy).toContain("frame-ancestors *");
+    expect(policy).toContain("frame-ancestors 'none'");
   });
 
   it("rejects cross-origin mutation requests while allowing same-origin requests", () => {
