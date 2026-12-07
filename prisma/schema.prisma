@@ -57,7 +57,6 @@ model Category {
   definitions ScheduleDefinition[]
 
   @@unique([userId, id], map: "category_user_id_id_unique")
-  @@index([userId])
   @@map("category")
 }
 
@@ -81,22 +80,23 @@ model ScheduleDefinition {
 
   @@unique([userId, id], map: "schedule_user_id_id_unique")
   @@index([userId, isEnabled, updatedAt(sort: Desc)])
+  @@index([categoryId])
   @@map("schedule_definition")
 }
 
 model ScheduleRule {
-  id                    String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  scheduleDefinitionId  String          @map("schedule_definition_id") @db.Uuid
-  recurrenceType        RecurrenceType  @map("recurrence_type")
-  intervalWeeks         Int             @default(1) @map("interval_weeks")
-  weekdays              Int[]           @default([]) @db.SmallInt
-  effectiveStartDate    DateTime        @map("effective_start_date") @db.Date
-  effectiveEndDate      DateTime?       @map("effective_end_date") @db.Date
-  anchorDate            DateTime        @map("anchor_date") @db.Date
-  isEnabled             Boolean         @default(true) @map("is_enabled")
-  createdAt             DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
-  definition            ScheduleDefinition @relation(fields: [scheduleDefinitionId], references: [id], onDelete: Cascade)
-  occurrences           ActivityOccurrence[]
+  id                   String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  scheduleDefinitionId String             @map("schedule_definition_id") @db.Uuid
+  recurrenceType       RecurrenceType     @map("recurrence_type")
+  intervalWeeks        Int                @default(1) @map("interval_weeks")
+  weekdays             Int[]              @default([]) @db.SmallInt
+  effectiveStartDate   DateTime           @map("effective_start_date") @db.Date
+  effectiveEndDate     DateTime?          @map("effective_end_date") @db.Date
+  anchorDate           DateTime           @map("anchor_date") @db.Date
+  isEnabled            Boolean            @default(true) @map("is_enabled")
+  createdAt            DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  definition           ScheduleDefinition @relation(fields: [scheduleDefinitionId], references: [id], onDelete: Cascade)
+  occurrences          ActivityOccurrence[]
 
   @@index([scheduleDefinitionId, isEnabled])
   @@map("schedule_rule")
@@ -106,7 +106,7 @@ model DailyPlan {
   id           String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   userId       String               @map("user_id") @db.Uuid
   planDate     DateTime             @map("plan_date") @db.Date
-  status       PlanStatus            @default(DRAFT)
+  status       PlanStatus           @default(DRAFT)
   activatedAt  DateTime?            @map("activated_at") @db.Timestamptz(6)
   createdAt    DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt    DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
@@ -119,29 +119,30 @@ model DailyPlan {
 }
 
 model ActivityOccurrence {
-  id                     String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  dailyPlanId            String            @map("daily_plan_id") @db.Uuid
-  scheduleDefinitionId   String?           @map("schedule_definition_id") @db.Uuid
-  scheduleRuleId         String?           @map("schedule_rule_id") @db.Uuid
-  generationKey           String?           @map("generation_key")
-  snapshot                Json              @default("{}") @db.JsonB
-  titleSnapshot           String            @map("title_snapshot")
-  categoryNameSnapshot    String?           @map("category_name_snapshot")
-  timeMode                TimeMode          @map("time_mode")
-  plannedStartLocal       DateTime?         @map("planned_start_local") @db.Time(6)
-  plannedEndLocal         DateTime?         @map("planned_end_local") @db.Time(6)
-  timezoneSnapshot        String            @map("timezone_snapshot")
-  status                  OccurrenceStatus  @default(PENDING)
-  actualDurationMinutes   Int?              @map("actual_duration_minutes")
-  completedAt             DateTime?         @map("completed_at") @db.Timestamptz(6)
-  sortOrder               Int               @default(0) @map("sort_order")
-  createdAt               DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt               DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
-  plan                    DailyPlan         @relation(fields: [dailyPlanId], references: [id], onDelete: Cascade)
-  definition              ScheduleDefinition? @relation(fields: [scheduleDefinitionId], references: [id], onDelete: SetNull)
-  rule                    ScheduleRule?     @relation(fields: [scheduleRuleId], references: [id], onDelete: SetNull)
+  id                    String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  dailyPlanId           String            @map("daily_plan_id") @db.Uuid
+  scheduleDefinitionId  String?           @map("schedule_definition_id") @db.Uuid
+  scheduleRuleId        String?           @map("schedule_rule_id") @db.Uuid
+  generationKey         String?           @map("generation_key")
+  snapshot              Json              @default("{}") @db.JsonB
+  titleSnapshot         String            @map("title_snapshot")
+  categoryNameSnapshot  String?           @map("category_name_snapshot")
+  timeMode              TimeMode          @map("time_mode")
+  plannedStartLocal     DateTime?         @map("planned_start_local") @db.Time(6)
+  plannedEndLocal       DateTime?         @map("planned_end_local") @db.Time(6)
+  timezoneSnapshot      String            @map("timezone_snapshot")
+  status                OccurrenceStatus  @default(PENDING)
+  actualDurationMinutes Int?              @map("actual_duration_minutes")
+  completedAt           DateTime?         @map("completed_at") @db.Timestamptz(6)
+  sortOrder             Int               @default(0) @map("sort_order")
+  createdAt             DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  plan                  DailyPlan         @relation(fields: [dailyPlanId], references: [id], onDelete: Cascade)
+  definition            ScheduleDefinition? @relation(fields: [scheduleDefinitionId], references: [id], onDelete: SetNull)
+  rule                  ScheduleRule?     @relation(fields: [scheduleRuleId], references: [id], onDelete: SetNull)
 
   @@index([dailyPlanId, status])
   @@index([scheduleDefinitionId])
+  @@index([scheduleRuleId])
   @@map("activity_occurrence")
 }
